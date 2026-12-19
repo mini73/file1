@@ -1944,6 +1944,9 @@
 #define Scissors 0
 #define Rock 1
 #define Paper 2
+#define win 0
+#define loss 1
+#define tied 2
 
 int whowhat(const char* who, int what)
 {
@@ -1992,12 +1995,11 @@ int compare_victory(int com, int me)
 	int minus = com - me;
 
 	if (minus == -2 || minus == 1)
-		return Scissors;
+		return win;
 	else if (minus == -1 || minus == 2)
-		return Rock;
+		return loss;
 	else if (minus == 0)
-		return Paper;
-
+		return tied;
 }
 
 void main()
@@ -2035,15 +2037,15 @@ void main()
 			continue;
 		}
 		tmp = compare_victory(com, me);
-		if (tmp == 0) {
+		if (tmp == win) {
 			printf("컴퓨터가 이겼습니다.\n");
 			computer++;
 		}
-		else if (tmp == 1) {
+		else if (tmp == loss) {
 			printf("사람이 이겼습니다.\n");
 			human++;
 		}
-		else if (tmp == 2) {
+		else if (tmp == tied) {
 			printf("비겼습니다.\n");
 			draw++;
 		}
