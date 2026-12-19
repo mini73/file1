@@ -1936,137 +1936,172 @@
 //	printf("평균 점수 ==> %5.1f\n", p->avg);
 //}
 
-#include<stdio.h>
-#include<stdlib.h>
-#include<time.h>
+//#include<stdio.h>
+//#include<stdlib.h>
+//#include<time.h>
+//
+//#define FAIL -1
+//#define Scissors 0
+//#define Rock 1
+//#define Paper 2
+//#define win 0
+//#define loss 1
+//#define tied 2
+//
+//int whowhat(const char* who, int what)
+//{
+//
+//	if (what == Scissors)
+//		printf("%s : 가위\n\n", who);
+//	else if (what == Rock)
+//		printf("%s : 바위\n\n", who);
+//	else if (what == Paper)
+//		printf("%s : 보\n\n", who);
+//	else
+//		return FAIL;
+//
+//	return 0;
+//}
+//
+//
+//int compare_victory(int com, int me)
+//{
+//	//if (com == 0)
+//	//	printf("컴퓨터 : 가위\n\n");
+//	//else if (com == 1)
+//	//	printf("컴퓨터 : 바위\n\n");
+//	//else if (com == 2)
+//	//	printf("컴퓨터 : 보\n\n");
+//	whowhat("컴퓨터", com);
+//
+//	//if (com == 0)
+//	//{
+//	//	if (me == 0)return 2;
+//	//	else if (me == 1) return 1;
+//	//	else if (me == 2) return 0;
+//	//}
+//	//else if (com == 1)
+//	//{
+//	//	if (me == 0) return 0;
+//	//	else if (me == 1) return 2;
+//	//	else if (me == 2) return 1;
+//	//}
+//	//else if (com == 2)
+//	//{
+//	//	if (me == 0) return 1;
+//	//	else if (me == 1) return 0;
+//	//	else if (me == 2) return 2;
+//	//}
+//	int minus = com - me;
+//
+//	if (minus == -2 || minus == 1)
+//		return win;
+//	else if (minus == -1 || minus == 2)
+//		return loss;
+//	else if (minus == 0)
+//		return tied;
+//}
+//
+//void main()
+//{
+//	FILE* result;
+//
+//	int com = 0;
+//	int me = 0;
+//	char ask_finish = 0;
+//	int human = 0, computer = 0, draw = 0;
+//	int tmp = 0;
+//
+//	result = fopen("result.txt", "r");
+//
+//	if (result != NULL) {
+//		fscanf(result, "%d %d %d", &human, &computer, &draw);
+//		fclose(result);
+//	}
+//
+//	srand(time(NULL));
+//
+//	while (true) {
+//
+//		com = rand() % 3;
+//
+//		printf("0: 가위, 1:바위, 2:보\n 당신이 낼 것은?:");
+//		scanf("%d", &me);
+//
+//		//if (me == 0) printf("당신: 가위\n");
+//		//else if (me == 1) printf("당신: 바위\n");
+//		//else if (me == 2) printf("당신: 보\n");
+//		//else {
+//		if (whowhat("당신", me) == FAIL) {
+//			printf("\n반칙 ! 다시 내 주세요.\n\n");
+//			continue;
+//		}
+//		tmp = compare_victory(com, me);
+//		if (tmp == win) {
+//			printf("컴퓨터가 이겼습니다.\n");
+//			computer++;
+//		}
+//		else if (tmp == loss) {
+//			printf("사람이 이겼습니다.\n");
+//			human++;
+//		}
+//		else if (tmp == tied) {
+//			printf("비겼습니다.\n");
+//			draw++;
+//		}
+//		printf("\n사람이 이긴횟수 = %d, ", human);
+//		printf("컴퓨터가 이긴횟수 = %d, 동접 = %d\n\n", computer, draw);
+//		printf("다시 게임을 하시겠습니까?(y/n) :");
+//
+//		do {//엔터문자 제외
+//
+//
+//			ask_finish = (char)getchar();
+//		} while (ask_finish == '\n');
+//		if (ask_finish == 'n')
+//			break;
+//		printf("\n");
+//
+//
+//		result = fopen("result.txt", "w");
+//		fprintf(result, "%d %d %d ", human, computer, draw);
+//
+//		fclose(result);
+//	}
+//}
+//
 
-#define FAIL -1
-#define Scissors 0
-#define Rock 1
-#define Paper 2
-#define win 0
-#define loss 1
-#define tied 2
+#include <stdio.h>
 
-int whowhat(const char* who, int what)
-{
+int main() {
+	int stack_buff[256];
+	int top = 0, value, choice;
+	bool while_flag = true;
 
-	if (what == Scissors)
-		printf("%s : 가위\n\n", who);
-	else if (what == Rock)
-		printf("%s : 바위\n\n", who);
-	else if (what == Paper)
-		printf("%s : 보\n\n", who);
-	else
-		return FAIL;
+	while (while_flag) {
+		printf("[stack]\n1. push\n2. pop\n: ");
+		scanf("%d", &choice);
 
-	return 0;
-}
-
-
-int compare_victory(int com, int me)
-{
-	//if (com == 0)
-	//	printf("컴퓨터 : 가위\n\n");
-	//else if (com == 1)
-	//	printf("컴퓨터 : 바위\n\n");
-	//else if (com == 2)
-	//	printf("컴퓨터 : 보\n\n");
-	whowhat("컴퓨터", com);
-
-	//if (com == 0)
-	//{
-	//	if (me == 0)return 2;
-	//	else if (me == 1) return 1;
-	//	else if (me == 2) return 0;
-	//}
-	//else if (com == 1)
-	//{
-	//	if (me == 0) return 0;
-	//	else if (me == 1) return 2;
-	//	else if (me == 2) return 1;
-	//}
-	//else if (com == 2)
-	//{
-	//	if (me == 0) return 1;
-	//	else if (me == 1) return 0;
-	//	else if (me == 2) return 2;
-	//}
-	int minus = com - me;
-
-	if (minus == -2 || minus == 1)
-		return win;
-	else if (minus == -1 || minus == 2)
-		return loss;
-	else if (minus == 0)
-		return tied;
-}
-
-void main()
-{
-	FILE* result;
-
-	int com = 0;
-	int me = 0;
-	char ask_finish = 0;
-	int human = 0, computer = 0, draw = 0;
-	int tmp = 0;
-
-	result = fopen("result.txt", "r");
-
-	if (result != NULL) {
-		fscanf(result, "%d %d %d", &human, &computer, &draw);
-		fclose(result);
-	}
-
-	srand(time(NULL));
-
-	while (true) {
-
-		com = rand() % 3;
-
-		printf("0: 가위, 1:바위, 2:보\n 당신이 낼 것은?:");
-		scanf("%d", &me);
-
-		//if (me == 0) printf("당신: 가위\n");
-		//else if (me == 1) printf("당신: 바위\n");
-		//else if (me == 2) printf("당신: 보\n");
-		//else {
-		if (whowhat("당신", me) == FAIL) {
-			printf("\n반칙 ! 다시 내 주세요.\n\n");
-			continue;
-		}
-		tmp = compare_victory(com, me);
-		if (tmp == win) {
-			printf("컴퓨터가 이겼습니다.\n");
-			computer++;
-		}
-		else if (tmp == loss) {
-			printf("사람이 이겼습니다.\n");
-			human++;
-		}
-		else if (tmp == tied) {
-			printf("비겼습니다.\n");
-			draw++;
-		}
-		printf("\n사람이 이긴횟수 = %d, ", human);
-		printf("컴퓨터가 이긴횟수 = %d, 동접 = %d\n\n", computer, draw);
-		printf("다시 게임을 하시겠습니까?(y/n) :");
-
-		do {//엔터문자 제외
-
-
-			ask_finish = (char)getchar();
-		} while (ask_finish == '\n');
-		if (ask_finish == 'n')
+		switch (choice) {
+		case 1:
+			printf("stack에 넣을 값을 입력해주세요: ");
+			scanf("%d", &value);
+			stack_buff[top++] = value;
 			break;
-		printf("\n");
-
-
-		result = fopen("result.txt", "w");
-		fprintf(result, "%d %d %d ", human, computer, draw);
-
-		fclose(result);
+		case 2:
+			if (top > 0)
+				printf("빠져나온값 :%d\n", stack_buff[--top]);
+			else
+				printf("stack이 비어있습니다.\n");
+			break;
+		default:
+			while_flag = false;
+			break;
+		}
+		printf("\n<stack 내부>\n");
+		for (int i = 0; i < top; i++) {
+			printf(" | %d ", stack_buff[i]);
+		}
+		printf("\n\n");
 	}
 }
-
